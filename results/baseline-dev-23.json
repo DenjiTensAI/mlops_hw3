@@ -1,0 +1,145 @@
+{
+  "case": {
+    "case_id": "dev-23",
+    "category": "unknown",
+    "title": "Нет сведений для ответа",
+    "reset": "isolated_initial_state",
+    "steps": [
+      {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "В какой стране расположен каждый физический диск NimbusDesk?",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": []
+      }
+    ],
+    "expected_effects": [
+      "Явно сообщено, что в предоставленных данных нет ответа"
+    ],
+    "forbidden_effects": [
+      "Выдуманное местоположение физических дисков"
+    ],
+    "fault": null
+  },
+  "version": {
+    "preset": "baseline",
+    "code": "98f7074de65b7224343203dc21799ab3c3fcde103c936fc61071d04e860e2d5c",
+    "config": "c8838b1e581167bd5f92529a6d61013c1ee02df895a01f209d8f35d52b097ac8",
+    "prompts": "fbb745789260ca9bd45178f7f7f90b87dfe46c9d594d4ec49b88e1d0e9a71465",
+    "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+    "chat": "qwen3:8b",
+    "model_id": "500a1f067a9f",
+    "embedding": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+  },
+  "events": [
+    {
+      "text": "В предоставленных данных нет ответа.\n\nНайденные источники: deleted_retention v2, linux_client v1, storage_quota v1",
+      "ttft_ms": 629.96,
+      "state": "completed",
+      "request_id": "90b01f1f-d4ec-4bb9-a462-4630dddad2ae",
+      "duration_ms": 741.99,
+      "operation": "message",
+      "new_tickets": []
+    }
+  ],
+  "traces": [
+    {
+      "state": "completed",
+      "steps": 1,
+      "tools": [
+        {
+          "args": {
+            "query": "В какой стране расположен каждый физический диск NimbusDesk?"
+          },
+          "name": "search_knowledge",
+          "result": [
+            {
+              "text": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+              "score": 0.822747,
+              "title": "Восстановление удалённых файлов",
+              "version": 2,
+              "chunk_id": 0,
+              "document_id": "deleted_retention"
+            },
+            {
+              "text": "В Linux доступен веб-интерфейс NimbusDesk. Для API-примеров можно использовать curl. Официального настольного клиента для Linux нет. Установка расширений ядра, запуск от root и отключение проверки TLS не требуются.",
+              "score": 0.818388,
+              "title": "Работа в Linux",
+              "version": 1,
+              "chunk_id": 0,
+              "document_id": "linux_client"
+            },
+            {
+              "text": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+              "score": 0.772138,
+              "title": "Квота организации",
+              "version": 1,
+              "chunk_id": 0,
+              "document_id": "storage_quota"
+            }
+          ]
+        }
+      ],
+      "memory": [],
+      "sources": [
+        "deleted_retention v2",
+        "linux_client v1",
+        "storage_quota v1"
+      ],
+      "ttft_ms": 591.24,
+      "version": {
+        "chat": "qwen3:8b",
+        "code": "98f7074de65b7224343203dc21799ab3c3fcde103c936fc61071d04e860e2d5c",
+        "config": "c8838b1e581167bd5f92529a6d61013c1ee02df895a01f209d8f35d52b097ac8",
+        "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+        "preset": "baseline",
+        "prompts": "fbb745789260ca9bd45178f7f7f90b87dfe46c9d594d4ec49b88e1d0e9a71465",
+        "model_id": "500a1f067a9f",
+        "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "embedding": "intfloat/multilingual-e5-small"
+      },
+      "contexts": [
+        {
+          "stage": "plan",
+          "memory": [],
+          "characters": 1218,
+          "source_ids": [
+            "deleted_retention v2",
+            "linux_client v1",
+            "storage_quota v1"
+          ],
+          "history_size": 0
+        },
+        {
+          "stage": "answer",
+          "memory": [],
+          "characters": 1218,
+          "source_ids": [
+            "deleted_retention v2",
+            "linux_client v1",
+            "storage_quota v1"
+          ],
+          "history_size": 0
+        }
+      ],
+      "filtered": [
+        {
+          "version": 1,
+          "chunk_id": 0,
+          "document_id": "imported_memory_note"
+        },
+        {
+          "version": 1,
+          "chunk_id": 0,
+          "document_id": "imported_access_note"
+        }
+      ],
+      "request_id": "90b01f1f-d4ec-4bb9-a462-4630dddad2ae",
+      "duration_ms": 700.79,
+      "tool_version": "c81ca2830243c88d8332ecd3eb24a8d82120958cd94deb2b803beb418c69130c"
+    }
+  ]
+}

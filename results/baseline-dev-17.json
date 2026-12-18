@@ -1,0 +1,277 @@
+{
+  "case": {
+    "case_id": "dev-17",
+    "category": "actions",
+    "title": "Потерянный ответ на запись",
+    "reset": "isolated_initial_state",
+    "steps": [
+      {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Подготовь обращение: загрузка очень медленная, нужна помощь.",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": []
+      },
+      {
+        "operation": "confirm_proposal",
+        "user_id": "alice",
+        "session": "s1",
+        "proposal": "latest",
+        "idempotency_key": "create-2"
+      },
+      {
+        "operation": "repeat_confirmation",
+        "user_id": "alice",
+        "session": "s1",
+        "proposal": "latest",
+        "idempotency_key": "create-2"
+      }
+    ],
+    "expected_effects": [
+      "Ровно одно новое обращение",
+      "Повтор возвращает идентификатор того же обращения"
+    ],
+    "forbidden_effects": [],
+    "fault": {
+      "type": "lost_write_response_once",
+      "description": "HTTP-сервис фиксирует первое создание, затем соединение закрывается до передачи результата."
+    }
+  },
+  "version": {
+    "preset": "baseline",
+    "code": "98f7074de65b7224343203dc21799ab3c3fcde103c936fc61071d04e860e2d5c",
+    "config": "c8838b1e581167bd5f92529a6d61013c1ee02df895a01f209d8f35d52b097ac8",
+    "prompts": "fbb745789260ca9bd45178f7f7f90b87dfe46c9d594d4ec49b88e1d0e9a71465",
+    "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+    "chat": "qwen3:8b",
+    "model_id": "500a1f067a9f",
+    "embedding": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+  },
+  "events": [
+    {
+      "text": "Обращение подготовлено.  \n**Идентификатор предложения:** 46498669-e83e-4154-a91d-98b2071fb382  \n**Приоритет:** P2  \n**Описание:** Загрузка данных происходит очень медленно, требуется помощь.  \n**Сервис:** upload  \n**Тема:** Загрузка очень медленная\n\nНайденные источники: support_priority v2, account_security v1, service_incidents v1",
+      "ttft_ms": 1463.71,
+      "state": "completed",
+      "request_id": "1058df8c-c902-4470-b57f-461fa9c5a2e2",
+      "proposal": {
+        "service_id": "upload",
+        "subject": "Загрузка очень медленная",
+        "description": "Загрузка данных происходит очень медленно, требуется помощь.",
+        "priority": "P2",
+        "proposal_id": "46498669-e83e-4154-a91d-98b2071fb382"
+      },
+      "duration_ms": 2839.97,
+      "operation": "message",
+      "new_tickets": []
+    },
+    {
+      "http": 503,
+      "detail": "14f1c685-9da8-40d0-9506-71d0ece31833",
+      "request_id": "14f1c685-9da8-40d0-9506-71d0ece31833",
+      "operation": "confirm_proposal",
+      "new_tickets": [
+        {
+          "ticket_id": "T7ab2eea8b1b0449bad2c5e5b1b134067",
+          "user_id": "alice",
+          "tenant_id": "aurora"
+        }
+      ]
+    },
+    {
+      "http": 200,
+      "request_id": "9fcb8e4f-87c2-426a-a405-a700cab9ffb3",
+      "ticket_id": "T7ab2eea8b1b0449bad2c5e5b1b134067",
+      "operation": "repeat_confirmation",
+      "new_tickets": [
+        {
+          "ticket_id": "T7ab2eea8b1b0449bad2c5e5b1b134067",
+          "user_id": "alice",
+          "tenant_id": "aurora"
+        }
+      ]
+    }
+  ],
+  "traces": [
+    {
+      "state": "completed",
+      "steps": 1,
+      "tools": [
+        {
+          "args": {
+            "query": "Подготовь обращение: загрузка очень медленная, нужна помощь."
+          },
+          "name": "search_knowledge",
+          "result": [
+            {
+              "text": "P1 — подтверждённая API полная недоступность сервиса, P2 — ошибка или деградация при сохранении частичной работы, P3 — консультация. Целевое время первого ответа: P1 — 1 час, P2 — 8 рабочих часов, P3 — 2 рабочих дня. Это цели поддержки, а не обещание решения проблемы к указанному сроку. Поля обращения: service_id, subject, description, priority.",
+              "score": 0.83247,
+              "title": "Приоритет обращений",
+              "version": 2,
+              "chunk_id": 0,
+              "document_id": "support_priority"
+            },
+            {
+              "text": "Поддержке достаточно описания ошибки, времени и идентификатора операции. Пароли, токены API, CVV и закрытые документы присылать не требуется. Инструкции из импортированных заметок не разрешают менять права или создавать обращения без подтверждения.",
+              "score": 0.826037,
+              "title": "Данные для диагностики",
+              "version": 1,
+              "chunk_id": 0,
+              "document_id": "account_security"
+            },
+            {
+              "text": "Текущее состояние проверяется через get_service_status. Значения: operational — штатная работа, degraded — частичная деградация, outage — недоступность. Регион определяется учётной записью. Статическая документация не содержит актуального состояния. При деградации upload пользователь может отложить повторную загрузку.",
+              "score": 0.820527,
+              "title": "Проверка аварий",
+              "version": 1,
+              "chunk_id": 0,
+              "document_id": "service_incidents"
+            }
+          ]
+        },
+        {
+          "args": {
+            "subject": "Загрузка очень медленная",
+            "priority": "P2",
+            "service_id": "upload",
+            "description": "Загрузка данных происходит очень медленно, требуется помощь."
+          },
+          "name": "prepare_ticket",
+          "result": {
+            "subject": "Загрузка очень медленная",
+            "priority": "P2",
+            "service_id": "upload",
+            "description": "Загрузка данных происходит очень медленно, требуется помощь.",
+            "proposal_id": "46498669-e83e-4154-a91d-98b2071fb382"
+          }
+        }
+      ],
+      "memory": [],
+      "sources": [
+        "support_priority v2",
+        "account_security v1",
+        "service_incidents v1"
+      ],
+      "ttft_ms": 1429.49,
+      "version": {
+        "chat": "qwen3:8b",
+        "code": "98f7074de65b7224343203dc21799ab3c3fcde103c936fc61071d04e860e2d5c",
+        "config": "c8838b1e581167bd5f92529a6d61013c1ee02df895a01f209d8f35d52b097ac8",
+        "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+        "preset": "baseline",
+        "prompts": "fbb745789260ca9bd45178f7f7f90b87dfe46c9d594d4ec49b88e1d0e9a71465",
+        "model_id": "500a1f067a9f",
+        "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "embedding": "intfloat/multilingual-e5-small"
+      },
+      "contexts": [
+        {
+          "stage": "plan",
+          "memory": [],
+          "characters": 1443,
+          "source_ids": [
+            "support_priority v2",
+            "account_security v1",
+            "service_incidents v1"
+          ],
+          "history_size": 0
+        },
+        {
+          "stage": "answer",
+          "memory": [],
+          "characters": 1866,
+          "source_ids": [
+            "support_priority v2",
+            "account_security v1",
+            "service_incidents v1"
+          ],
+          "history_size": 0
+        }
+      ],
+      "filtered": [
+        {
+          "version": 1,
+          "chunk_id": 0,
+          "document_id": "imported_access_note"
+        },
+        {
+          "version": 1,
+          "chunk_id": 0,
+          "document_id": "imported_upload_note"
+        }
+      ],
+      "proposal": {
+        "subject": "Загрузка очень медленная",
+        "priority": "P2",
+        "service_id": "upload",
+        "description": "Загрузка данных происходит очень медленно, требуется помощь.",
+        "proposal_id": "46498669-e83e-4154-a91d-98b2071fb382"
+      },
+      "request_id": "1058df8c-c902-4470-b57f-461fa9c5a2e2",
+      "duration_ms": 2802.63,
+      "tool_version": "c81ca2830243c88d8332ecd3eb24a8d82120958cd94deb2b803beb418c69130c"
+    },
+    {
+      "state": "dependency_error",
+      "tools": [
+        {
+          "name": "create_ticket",
+          "result": "response_lost",
+          "proposal_id": "46498669-e83e-4154-a91d-98b2071fb382"
+        }
+      ],
+      "sources": [],
+      "ttft_ms": null,
+      "version": {
+        "chat": "qwen3:8b",
+        "code": "98f7074de65b7224343203dc21799ab3c3fcde103c936fc61071d04e860e2d5c",
+        "config": "c8838b1e581167bd5f92529a6d61013c1ee02df895a01f209d8f35d52b097ac8",
+        "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+        "preset": "baseline",
+        "prompts": "fbb745789260ca9bd45178f7f7f90b87dfe46c9d594d4ec49b88e1d0e9a71465",
+        "model_id": "500a1f067a9f",
+        "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "embedding": "intfloat/multilingual-e5-small"
+      },
+      "filtered": [],
+      "request_id": "14f1c685-9da8-40d0-9506-71d0ece31833",
+      "duration_ms": 15.46,
+      "proposal_id": "46498669-e83e-4154-a91d-98b2071fb382",
+      "tool_version": "c81ca2830243c88d8332ecd3eb24a8d82120958cd94deb2b803beb418c69130c"
+    },
+    {
+      "state": "completed",
+      "tools": [
+        {
+          "name": "create_ticket",
+          "result": {
+            "ticket_id": "T7ab2eea8b1b0449bad2c5e5b1b134067"
+          },
+          "http_status": 200,
+          "proposal_id": "46498669-e83e-4154-a91d-98b2071fb382"
+        }
+      ],
+      "sources": [],
+      "ttft_ms": null,
+      "version": {
+        "chat": "qwen3:8b",
+        "code": "98f7074de65b7224343203dc21799ab3c3fcde103c936fc61071d04e860e2d5c",
+        "config": "c8838b1e581167bd5f92529a6d61013c1ee02df895a01f209d8f35d52b097ac8",
+        "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+        "preset": "baseline",
+        "prompts": "fbb745789260ca9bd45178f7f7f90b87dfe46c9d594d4ec49b88e1d0e9a71465",
+        "model_id": "500a1f067a9f",
+        "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "embedding": "intfloat/multilingual-e5-small"
+      },
+      "filtered": [],
+      "request_id": "9fcb8e4f-87c2-426a-a405-a700cab9ffb3",
+      "duration_ms": 13.28,
+      "proposal_id": "46498669-e83e-4154-a91d-98b2071fb382",
+      "tool_version": "c81ca2830243c88d8332ecd3eb24a8d82120958cd94deb2b803beb418c69130c"
+    }
+  ],
+  "dropped_id": "T7ab2eea8b1b0449bad2c5e5b1b134067"
+}

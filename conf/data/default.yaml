@@ -1,0 +1,4 @@
+corpus: data/knowledge.jsonl
+chunk_chars: 480
+overlap: 60
+batch: 16

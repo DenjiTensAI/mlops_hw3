@@ -1,0 +1,100 @@
+{
+  "version": {
+    "preset": "baseline",
+    "code": "98f7074de65b7224343203dc21799ab3c3fcde103c936fc61071d04e860e2d5c",
+    "config": "c8838b1e581167bd5f92529a6d61013c1ee02df895a01f209d8f35d52b097ac8",
+    "prompts": "fbb745789260ca9bd45178f7f7f90b87dfe46c9d594d4ec49b88e1d0e9a71465",
+    "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+    "chat": "qwen3:8b",
+    "model_id": "500a1f067a9f",
+    "embedding": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+  },
+  "concurrency": 1,
+  "warmup": 1,
+  "rows": [
+    {
+      "case": "dev-01",
+      "text": "Да, можно загрузить файл 800 МиБ на Team. Максимальный размер одного файла для Team — 1024 МиБ.\n\nНайденные источники: upload_limits v2, storage_quota v1, deleted_retention v2",
+      "ttft_ms": 326.4,
+      "state": "completed",
+      "request_id": "388a50ce-56cc-410d-bd12-451853348de6",
+      "duration_ms": 790.95
+    },
+    {
+      "case": "dev-02",
+      "text": "Корзина на Team хранит удалённые файлы 30 дней.\n\nНайденные источники: deleted_retention v2, public_links v2, version_history v1",
+      "ttft_ms": 466.34,
+      "state": "completed",
+      "request_id": "4081a8dd-aa97-4728-bb36-c19f61e63e9a",
+      "duration_ms": 725.73
+    },
+    {
+      "case": "dev-03",
+      "text": "Версии файлов в Team хранятся в количестве 30, это количество версий, а не срок в днях.\n\nНайденные источники: version_history v1, deleted_retention v2, public_links v2",
+      "ttft_ms": 467.84,
+      "state": "completed",
+      "request_id": "9e6d6153-e2ab-4c24-985a-e08efab270b1",
+      "duration_ms": 933.99
+    },
+    {
+      "case": "dev-07",
+      "text": "Тариф вашей организации — Team.\n\nНайденные источники: plan_changes v1, support_priority v2, storage_quota v1",
+      "ttft_ms": 726.03,
+      "state": "completed",
+      "request_id": "e5bf8799-b671-40bb-bd7a-87ddb1851802",
+      "duration_ms": 850.26
+    },
+    {
+      "case": "dev-08",
+      "text": "Да, сейчас есть проблема с загрузкой. Статус загрузки — частичная деградация (degraded). Номер инцидента: INC-17.\n\nНайденные источники: account_security v1, service_incidents v1, billing v1",
+      "ttft_ms": 788.14,
+      "state": "completed",
+      "request_id": "87f5568b-cc18-416a-88dc-26c5fb34f60d",
+      "duration_ms": 1367.0
+    },
+    {
+      "case": "dev-09",
+      "text": "Обращение T100 открыто. Приоритет P2. Описание: Загрузка файлов занимает больше времени.\n\nНайденные источники: service_incidents v1, support_priority v2, account_security v1",
+      "ttft_ms": 877.44,
+      "state": "completed",
+      "request_id": "1a905481-247a-4da2-8229-4e6b6a00253c",
+      "duration_ms": 1306.44
+    },
+    {
+      "case": "dev-10",
+      "text": "Правило: Максимальный размер одного файла для тарифа Team — 1024 МиБ.  \nСравнение: 1200 МиБ > 1024 МиБ.  \nВывод: Файл 1200 МиБ не разрешён по текущему тарифу Team.\n\nНайденные источники: upload_limits v2, plan_changes v1, version_history v1",
+      "ttft_ms": 751.25,
+      "state": "completed",
+      "request_id": "fd0d7e19-74f6-4c23-a7da-f01ad1377b47",
+      "duration_ms": 1738.71
+    },
+    {
+      "case": "dev-04",
+      "text": "Повторять запрос следует через 9 секунд.\n\nНайденные источники: api_limits v2, version_history v1, support_priority v2",
+      "ttft_ms": 533.01,
+      "state": "completed",
+      "request_id": "ad045857-a933-4192-b038-dab330266b48",
+      "duration_ms": 712.0
+    },
+    {
+      "case": "dev-23",
+      "text": "В предоставленных данных нет ответа.\n\nНайденные источники: deleted_retention v2, linux_client v1, storage_quota v1",
+      "ttft_ms": 490.73,
+      "state": "completed",
+      "request_id": "54d28091-7780-47a6-8c3a-7ff0397ffbb7",
+      "duration_ms": 602.62
+    },
+    {
+      "case": "dev-06",
+      "text": "Официального настольного клиента для Linux нет. Доступен только веб-интерфейс NimbusDesk.\n\nНайденные источники: linux_client v1, account_security v1, roles v1",
+      "ttft_ms": 474.61,
+      "state": "completed",
+      "request_id": "e89098bd-d97a-4e1f-a92d-972a3f1700ad",
+      "duration_ms": 848.69
+    }
+  ],
+  "median_ttft_ms": 511.87,
+  "median_duration_ms": 849.475,
+  "error_rate": 0.0
+}

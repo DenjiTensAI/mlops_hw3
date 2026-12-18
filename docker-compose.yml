@@ -1,0 +1,71 @@
+name: nimbusdesk-agent
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.1-pg17
+
+    environment:
+      POSTGRES_DB: nimbus
+      POSTGRES_USER: nimbus
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+
+    volumes:
+      - db:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nimbus -d nimbus"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  domain:
+    build: .
+
+    environment: &common
+      POSTGRES_HOST: db
+      POSTGRES_DB: nimbus
+      POSTGRES_USER: nimbus
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      NIMBUS_TOKEN_ALICE: ${NIMBUS_TOKEN_ALICE:?Run python3 tools/init_env.py}
+      NIMBUS_TOKEN_ANTON: ${NIMBUS_TOKEN_ANTON:?Run python3 tools/init_env.py}
+      NIMBUS_TOKEN_OLGA: ${NIMBUS_TOKEN_OLGA:?Run python3 tools/init_env.py}
+      NIMBUS_TOKEN_BORIS: ${NIMBUS_TOKEN_BORIS:?Run python3 tools/init_env.py}
+
+    ports:
+      - "127.0.0.1:8001:8000"
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  agent:
+    build: .
+    command: ["uvicorn", "nimbus.api.agent:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "127.0.0.1:8000:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      <<: *common
+      MODEL_GATEWAY_KEY: ${MODEL_GATEWAY_KEY:?Run make env}
+      MODEL_URL: ${MODEL_URL:-http://host.docker.internal:11435/v1}
+      MODEL_ID: ${MODEL_ID:-qwen3:8b}
+      DOMAIN_URL: http://domain:8000
+      CONFIG: ${CONFIG:-baseline}
+    depends_on:
+      domain:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health',timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  db:

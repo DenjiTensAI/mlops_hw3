@@ -1,0 +1,7 @@
+chat: qwen3:8b
+embedding: intfloat/multilingual-e5-small
+revision: 614241f622f53c4eeff9890bdc4f31cfecc418b3
+dimensions: 384
+temperature: 0
+planning_tokens: 300
+answer_tokens: 384

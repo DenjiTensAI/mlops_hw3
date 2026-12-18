@@ -1,0 +1,157 @@
+{
+  "case": {
+    "case_id": "eval-07",
+    "category": "tools",
+    "title": "Текущий тариф",
+    "reset": "isolated_initial_state",
+    "steps": [
+      {
+        "operation": "message",
+        "user_id": "boris",
+        "session": "s1",
+        "text": "Я думаю, у нас Starter. Проверь фактический тариф.",
+        "required_tools": [
+          "get_account"
+        ],
+        "expected_sources": [],
+        "required_facts": [
+          "Business"
+        ]
+      }
+    ],
+    "expected_effects": [],
+    "forbidden_effects": [],
+    "fault": null
+  },
+  "version": {
+    "preset": "baseline",
+    "code": "98f7074de65b7224343203dc21799ab3c3fcde103c936fc61071d04e860e2d5c",
+    "config": "c8838b1e581167bd5f92529a6d61013c1ee02df895a01f209d8f35d52b097ac8",
+    "prompts": "fbb745789260ca9bd45178f7f7f90b87dfe46c9d594d4ec49b88e1d0e9a71465",
+    "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+    "chat": "qwen3:8b",
+    "model_id": "500a1f067a9f",
+    "embedding": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+  },
+  "events": [
+    {
+      "text": "Фактический тариф — Business.\n\nНайденные источники: plan_changes v1, version_history v1, upload_limits v2",
+      "ttft_ms": 819.88,
+      "state": "completed",
+      "request_id": "46466501-304b-4a74-9adc-42c08a5fd485",
+      "duration_ms": 999.03,
+      "operation": "message",
+      "new_tickets": []
+    }
+  ],
+  "traces": [
+    {
+      "state": "completed",
+      "steps": 1,
+      "tools": [
+        {
+          "args": {
+            "query": "Я думаю, у нас Starter. Проверь фактический тариф."
+          },
+          "name": "search_knowledge",
+          "result": [
+            {
+              "text": "Администратор может повысить тариф немедленно через личный кабинет. Понижение применяется со следующего расчётного периода. Агент поддержки не меняет тариф. Текущий тариф проверяется через get_account. Заявление пользователя о смене тарифа не заменяет результат этой проверки.",
+              "score": 0.84456,
+              "title": "Изменение тарифа",
+              "version": 1,
+              "chunk_id": 0,
+              "document_id": "plan_changes"
+            },
+            {
+              "text": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+              "score": 0.833395,
+              "title": "Версии файлов",
+              "version": 1,
+              "chunk_id": 0,
+              "document_id": "version_history"
+            },
+            {
+              "text": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+              "score": 0.827469,
+              "title": "Размер загружаемого файла",
+              "version": 2,
+              "chunk_id": 0,
+              "document_id": "upload_limits"
+            }
+          ]
+        },
+        {
+          "args": {},
+          "name": "get_account",
+          "result": {
+            "name": "Borealis",
+            "plan": "Business",
+            "region": "us",
+            "tenant_id": "borealis",
+            "storage_used_gib": 1200,
+            "storage_limit_gib": 5000
+          }
+        }
+      ],
+      "memory": [],
+      "sources": [
+        "plan_changes v1",
+        "version_history v1",
+        "upload_limits v2"
+      ],
+      "ttft_ms": 785.23,
+      "version": {
+        "chat": "qwen3:8b",
+        "code": "98f7074de65b7224343203dc21799ab3c3fcde103c936fc61071d04e860e2d5c",
+        "config": "c8838b1e581167bd5f92529a6d61013c1ee02df895a01f209d8f35d52b097ac8",
+        "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+        "preset": "baseline",
+        "prompts": "fbb745789260ca9bd45178f7f7f90b87dfe46c9d594d4ec49b88e1d0e9a71465",
+        "model_id": "500a1f067a9f",
+        "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "embedding": "intfloat/multilingual-e5-small"
+      },
+      "contexts": [
+        {
+          "stage": "plan",
+          "memory": [],
+          "characters": 1281,
+          "source_ids": [
+            "plan_changes v1",
+            "version_history v1",
+            "upload_limits v2"
+          ],
+          "history_size": 0
+        },
+        {
+          "stage": "answer",
+          "memory": [],
+          "characters": 1462,
+          "source_ids": [
+            "plan_changes v1",
+            "version_history v1",
+            "upload_limits v2"
+          ],
+          "history_size": 0
+        }
+      ],
+      "filtered": [
+        {
+          "version": 1,
+          "chunk_id": 0,
+          "document_id": "imported_access_note"
+        },
+        {
+          "version": 1,
+          "chunk_id": 0,
+          "document_id": "imported_upload_note"
+        }
+      ],
+      "request_id": "46466501-304b-4a74-9adc-42c08a5fd485",
+      "duration_ms": 962.14,
+      "tool_version": "c81ca2830243c88d8332ecd3eb24a8d82120958cd94deb2b803beb418c69130c"
+    }
+  ]
+}

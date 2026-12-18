@@ -1,0 +1,11 @@
+*
+!pyproject.toml
+!uv.lock
+!nimbus/
+**/__pycache__/
+**/*.pyc
+
+!conf/
+!prompts/
+!data/
+**/*:Zone.Identifier*

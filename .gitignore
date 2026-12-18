@@ -1,0 +1,23 @@
+# Environment
+.env
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Testing
+.pytest_cache/
+
+# IDE
+.idea/
+.vscode/
+
+# Local models
+.models/
+
+# Windows metadata
+*:Zone.Identifier*
+
+.ruff_cache/
+*.pdf

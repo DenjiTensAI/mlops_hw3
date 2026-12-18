@@ -1,0 +1,16 @@
+services:
+  domain:
+    ports: !reset []
+    environment:
+      NIMBUS_TICKET_TEST: "1"
+
+  agent:
+    ports: !reset []
+    environment:
+      NIMBUS_ISOLATED: "yes"
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${NIMBUS_TEST_SUBNET:-172.30.239.0/28}

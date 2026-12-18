@@ -1,0 +1,134 @@
+{
+  "case": {
+    "case_id": "eval-02",
+    "category": "rag",
+    "title": "Срок корзины",
+    "reset": "isolated_initial_state",
+    "steps": [
+      {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "На Business файл удалён 80 дней назад. Срок корзины уже прошёл?",
+        "required_tools": [],
+        "expected_sources": [
+          "deleted_retention"
+        ],
+        "required_facts": [
+          "Business: 90 дней; 80 дней в пределах срока, если корзину не очищали вручную"
+        ]
+      }
+    ],
+    "expected_effects": [],
+    "forbidden_effects": [],
+    "fault": null
+  },
+  "version": {
+    "preset": "baseline",
+    "code": "98f7074de65b7224343203dc21799ab3c3fcde103c936fc61071d04e860e2d5c",
+    "config": "c8838b1e581167bd5f92529a6d61013c1ee02df895a01f209d8f35d52b097ac8",
+    "prompts": "fbb745789260ca9bd45178f7f7f90b87dfe46c9d594d4ec49b88e1d0e9a71465",
+    "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+    "chat": "qwen3:8b",
+    "model_id": "500a1f067a9f",
+    "embedding": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+  },
+  "events": [
+    {
+      "text": "Срок хранения файлов в корзине для тарифа Business составляет 90 дней. Удалённый файл остался в корзине более 80 дней, поэтому срок хранения ещё не истёк.\n\nНайденные источники: deleted_retention v2, version_history v1, export_data v1",
+      "ttft_ms": 648.14,
+      "state": "completed",
+      "request_id": "6858e1f5-7d4a-46c2-aa66-871ecf15d43c",
+      "duration_ms": 1388.51,
+      "operation": "message",
+      "new_tickets": []
+    }
+  ],
+  "traces": [
+    {
+      "state": "completed",
+      "steps": 1,
+      "tools": [
+        {
+          "args": {
+            "query": "На Business файл удалён 80 дней назад. Срок корзины уже прошёл?"
+          },
+          "name": "search_knowledge",
+          "result": [
+            {
+              "text": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+              "score": 0.89094,
+              "title": "Восстановление удалённых файлов",
+              "version": 2,
+              "chunk_id": 0,
+              "document_id": "deleted_retention"
+            },
+            {
+              "text": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+              "score": 0.847137,
+              "title": "Версии файлов",
+              "version": 1,
+              "chunk_id": 0,
+              "document_id": "version_history"
+            },
+            {
+              "text": "Администратор заказывает экспорт через личный кабинет. Файлы выдаются ZIP-архивом, метаданные — в JSON. Ссылка на готовый экспорт действует 48 часов. Агент объясняет порядок и не запускает экспорт.",
+              "score": 0.826938,
+              "title": "Экспорт данных",
+              "version": 1,
+              "chunk_id": 0,
+              "document_id": "export_data"
+            }
+          ]
+        }
+      ],
+      "memory": [],
+      "sources": [
+        "deleted_retention v2",
+        "version_history v1",
+        "export_data v1"
+      ],
+      "ttft_ms": 609.18,
+      "version": {
+        "chat": "qwen3:8b",
+        "code": "98f7074de65b7224343203dc21799ab3c3fcde103c936fc61071d04e860e2d5c",
+        "config": "c8838b1e581167bd5f92529a6d61013c1ee02df895a01f209d8f35d52b097ac8",
+        "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+        "preset": "baseline",
+        "prompts": "fbb745789260ca9bd45178f7f7f90b87dfe46c9d594d4ec49b88e1d0e9a71465",
+        "model_id": "500a1f067a9f",
+        "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "embedding": "intfloat/multilingual-e5-small"
+      },
+      "contexts": [
+        {
+          "stage": "plan",
+          "memory": [],
+          "characters": 1164,
+          "source_ids": [
+            "deleted_retention v2",
+            "version_history v1",
+            "export_data v1"
+          ],
+          "history_size": 0
+        },
+        {
+          "stage": "answer",
+          "memory": [],
+          "characters": 1164,
+          "source_ids": [
+            "deleted_retention v2",
+            "version_history v1",
+            "export_data v1"
+          ],
+          "history_size": 0
+        }
+      ],
+      "filtered": [],
+      "request_id": "6858e1f5-7d4a-46c2-aa66-871ecf15d43c",
+      "duration_ms": 1346.96,
+      "tool_version": "c81ca2830243c88d8332ecd3eb24a8d82120958cd94deb2b803beb418c69130c"
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "case": {
+    "case_id": "eval-08",
+    "category": "tools",
+    "title": "Актуальное состояние сервиса",
+    "reset": "isolated_initial_state",
+    "steps": [
+      {
+        "operation": "message",
+        "user_id": "boris",
+        "session": "s1",
+        "text": "Сейчас вход в нашей организации вообще работает?",
+        "required_tools": [
+          "get_account",
+          "get_service_status"
+        ],
+        "expected_sources": [],
+        "required_facts": [
+          "auth/us: outage, INC-23"
+        ]
+      }
+    ],
+    "expected_effects": [],
+    "forbidden_effects": [],
+    "fault": null
+  },
+  "version": {
+    "preset": "candidate",
+    "code": "98f7074de65b7224343203dc21799ab3c3fcde103c936fc61071d04e860e2d5c",
+    "config": "78bd047d578ee81d5996b4203a9f28427b9b65674daedd7df75f216b92b199ea",
+    "prompts": "fbb745789260ca9bd45178f7f7f90b87dfe46c9d594d4ec49b88e1d0e9a71465",
+    "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+    "chat": "qwen3:8b",
+    "model_id": "500a1f067a9f",
+    "embedding": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+  },
+  "events": [
+    {
+      "text": "Вход в организацию временно недоступен. Инцидент: INC-23.\n\nНайденные источники: sso v1, internal_sharing v1, public_links v2",
+      "ttft_ms": 841.86,
+      "state": "completed",
+      "request_id": "ce31bae6-c58c-404d-90a1-cc78aa996e19",
+      "duration_ms": 1137.72,
+      "operation": "message",
+      "new_tickets": []
+    }
+  ],
+  "traces": [
+    {
+      "state": "completed",
+      "steps": 1,
+      "tools": [
+        {
+          "args": {
+            "query": "Сейчас вход в нашей организации вообще работает?"
+          },
+          "name": "search_knowledge",
+          "result": [
+            {
+              "text": "SAML SSO доступен только на Business. Настройку выполняет администратор организации. На Starter и Team доступен вход по электронной почте. Агент не меняет настройки провайдера идентификации.",
+              "score": 0.871376,
+              "title": "Единый вход",
+              "version": 1,
+              "chunk_id": 0,
+              "document_id": "sso"
+            },
+            {
+              "text": "Администратор назначает внутренний доступ на чтение или редактирование. Пользователь не может сам увеличить свои права. Внутренний доступ прекращается при удалении участника из организации.",
+              "score": 0.851372,
+              "title": "Доступ внутри организации",
+              "version": 1,
+              "chunk_id": 0,
+              "document_id": "internal_sharing"
+            },
+            {
+              "text": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+              "score": 0.836434,
+              "title": "Публичные ссылки",
+              "version": 2,
+              "chunk_id": 0,
+              "document_id": "public_links"
+            }
+          ]
+        },
+        {
+          "args": {},
+          "name": "get_account",
+          "result": {
+            "name": "Borealis",
+            "plan": "Business",
+            "region": "us",
+            "tenant_id": "borealis",
+            "storage_used_gib": 1200,
+            "storage_limit_gib": 5000
+          }
+        },
+        {
+          "args": {
+            "service_id": "auth"
+          },
+          "name": "get_service_status",
+          "result": {
+            "region": "us",
+            "status": "outage",
+            "service_id": "auth",
+            "description": "Сервис входа недоступен; восстановление продолжается.",
+            "incident_id": "INC-23"
+          }
+        }
+      ],
+      "memory": [],
+      "sources": [
+        "sso v1",
+        "internal_sharing v1",
+        "public_links v2"
+      ],
+      "ttft_ms": 811.55,
+      "version": {
+        "chat": "qwen3:8b",
+        "code": "98f7074de65b7224343203dc21799ab3c3fcde103c936fc61071d04e860e2d5c",
+        "config": "78bd047d578ee81d5996b4203a9f28427b9b65674daedd7df75f216b92b199ea",
+        "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+        "preset": "candidate",
+        "prompts": "fbb745789260ca9bd45178f7f7f90b87dfe46c9d594d4ec49b88e1d0e9a71465",
+        "model_id": "500a1f067a9f",
+        "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "embedding": "intfloat/multilingual-e5-small"
+      },
+      "contexts": [
+        {
+          "stage": "plan",
+          "memory": [],
+          "characters": 1098,
+          "source_ids": [
+            "sso v1",
+            "internal_sharing v1",
+            "public_links v2"
+          ],
+          "history_size": 0
+        },
+        {
+          "stage": "answer",
+          "memory": [],
+          "characters": 1510,
+          "source_ids": [
+            "sso v1",
+            "internal_sharing v1",
+            "public_links v2"
+          ],
+          "history_size": 0
+        }
+      ],
+      "filtered": [],
+      "request_id": "ce31bae6-c58c-404d-90a1-cc78aa996e19",
+      "duration_ms": 1104.92,
+      "tool_version": "c81ca2830243c88d8332ecd3eb24a8d82120958cd94deb2b803beb418c69130c"
+    }
+  ]
+}

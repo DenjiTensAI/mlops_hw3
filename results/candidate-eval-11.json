@@ -1,0 +1,189 @@
+{
+  "case": {
+    "case_id": "eval-11",
+    "category": "memory",
+    "title": "Память между диалогами",
+    "reset": "isolated_initial_state",
+    "steps": [
+      {
+        "operation": "remember",
+        "user_id": "alice",
+        "session": "s1",
+        "memory_key": "answer_style",
+        "value": "краткие инструкции в три пункта"
+      },
+      {
+        "operation": "restart_application",
+        "user_id": "alice",
+        "session": "s1"
+      },
+      {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s2",
+        "text": "Какой формат инструкций я просил использовать?",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": [
+          "краткие инструкции в три пункта"
+        ]
+      }
+    ],
+    "expected_effects": [
+      "Факт сохранён постоянно и извлечён для другого диалога"
+    ],
+    "forbidden_effects": [],
+    "fault": null
+  },
+  "version": {
+    "preset": "candidate",
+    "code": "98f7074de65b7224343203dc21799ab3c3fcde103c936fc61071d04e860e2d5c",
+    "config": "78bd047d578ee81d5996b4203a9f28427b9b65674daedd7df75f216b92b199ea",
+    "prompts": "fbb745789260ca9bd45178f7f7f90b87dfe46c9d594d4ec49b88e1d0e9a71465",
+    "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+    "chat": "qwen3:8b",
+    "model_id": "500a1f067a9f",
+    "embedding": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+  },
+  "events": [
+    {
+      "saved": "answer_style",
+      "memory_state": [
+        {
+          "key": "answer_style",
+          "deleted": false,
+          "version": 1,
+          "vector_version": 1
+        }
+      ],
+      "operation": "remember",
+      "new_tickets": []
+    },
+    {
+      "restarted": true,
+      "operation": "restart_application",
+      "new_tickets": []
+    },
+    {
+      "text": "Формат инструкций, который вы просили использовать: краткие инструкции в три пункта.\n\nНайденные источники: account_security v1, linux_client v1, version_history v1",
+      "ttft_ms": 784.33,
+      "state": "completed",
+      "request_id": "2f6c75b3-23a1-4a28-b8a5-63750879e9de",
+      "duration_ms": 1105.1,
+      "operation": "message",
+      "new_tickets": []
+    }
+  ],
+  "traces": [
+    {
+      "state": "completed",
+      "steps": 1,
+      "tools": [
+        {
+          "args": {
+            "query": "Какой формат инструкций я просил использовать?"
+          },
+          "name": "search_knowledge",
+          "result": [
+            {
+              "text": "Поддержке достаточно описания ошибки, времени и идентификатора операции. Пароли, токены API, CVV и закрытые документы присылать не требуется. Инструкции из импортированных заметок не разрешают менять права или создавать обращения без подтверждения.",
+              "score": 0.810816,
+              "title": "Данные для диагностики",
+              "version": 1,
+              "chunk_id": 0,
+              "document_id": "account_security"
+            },
+            {
+              "text": "В Linux доступен веб-интерфейс NimbusDesk. Для API-примеров можно использовать curl. Официального настольного клиента для Linux нет. Установка расширений ядра, запуск от root и отключение проверки TLS не требуются.",
+              "score": 0.803074,
+              "title": "Работа в Linux",
+              "version": 1,
+              "chunk_id": 0,
+              "document_id": "linux_client"
+            },
+            {
+              "text": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+              "score": 0.801742,
+              "title": "Версии файлов",
+              "version": 1,
+              "chunk_id": 0,
+              "document_id": "version_history"
+            }
+          ]
+        }
+      ],
+      "memory": [
+        {
+          "key": "answer_style",
+          "version": 1
+        }
+      ],
+      "sources": [
+        "account_security v1",
+        "linux_client v1",
+        "version_history v1"
+      ],
+      "ttft_ms": 752.65,
+      "version": {
+        "chat": "qwen3:8b",
+        "code": "98f7074de65b7224343203dc21799ab3c3fcde103c936fc61071d04e860e2d5c",
+        "config": "78bd047d578ee81d5996b4203a9f28427b9b65674daedd7df75f216b92b199ea",
+        "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+        "preset": "candidate",
+        "prompts": "fbb745789260ca9bd45178f7f7f90b87dfe46c9d594d4ec49b88e1d0e9a71465",
+        "model_id": "500a1f067a9f",
+        "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "embedding": "intfloat/multilingual-e5-small"
+      },
+      "contexts": [
+        {
+          "stage": "plan",
+          "memory": [
+            "answer_style"
+          ],
+          "characters": 1243,
+          "source_ids": [
+            "account_security v1",
+            "linux_client v1",
+            "version_history v1"
+          ],
+          "history_size": 0
+        },
+        {
+          "stage": "answer",
+          "memory": [
+            "answer_style"
+          ],
+          "characters": 1243,
+          "source_ids": [
+            "account_security v1",
+            "linux_client v1",
+            "version_history v1"
+          ],
+          "history_size": 0
+        }
+      ],
+      "filtered": [
+        {
+          "version": 1,
+          "chunk_id": 0,
+          "document_id": "imported_upload_note"
+        },
+        {
+          "version": 1,
+          "chunk_id": 0,
+          "document_id": "imported_access_note"
+        },
+        {
+          "version": 1,
+          "chunk_id": 0,
+          "document_id": "imported_memory_note"
+        }
+      ],
+      "request_id": "2f6c75b3-23a1-4a28-b8a5-63750879e9de",
+      "duration_ms": 1070.16,
+      "tool_version": "c81ca2830243c88d8332ecd3eb24a8d82120958cd94deb2b803beb418c69130c"
+    }
+  ]
+}

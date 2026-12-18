@@ -1,0 +1,13 @@
+[project]
+name = "nimbusdesk-agent"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "asyncpg>=0.32.0",
+    "fastapi>=0.168.2",
+    "httpx>=0.29.0",
+    "hydra-core>=1.3.8",
+    "pydantic>=2,<3",
+    "sqlalchemy[asyncio]>=2.0,<2.1",
+    "uvicorn[standard]>=0.58.0",
+]
